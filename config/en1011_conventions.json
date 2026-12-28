@@ -1,0 +1,60 @@
+{
+  "_what": "Conventions used for the EN 1011-2 Annex D t8/5 estimate. Every entry carries a verification status. Nothing here was chosen by comparing errors against the literature data.",
+  "verification_status_meanings": {
+    "confirmed": "checked by the team against the original document",
+    "provisional": "value as commonly published / as reported; NOT yet checked against the standard text by the team",
+    "pending": "configuration of a dataset not yet checked in its paper",
+    "checked": "read in the standard text by a team reviewer (page or table cited)"
+  },
+  "joint_types": {
+    "_source": "EN 1011-2:2001 Annex D, Table D.1 (shape factors F2 for 2-D and F3 for 3-D heat flow). Values as commonly published; verification_status: provisional until checked against the standard.",
+    "bead_on_plate": {
+      "label": "Bead on plate",
+      "F2": 1.0,
+      "F3": 1.0,
+      "verification_status": "provisional"
+    },
+    "butt_between_runs": {
+      "label": "Butt weld, runs between other runs (multi-pass fill runs)",
+      "F2": 0.9,
+      "F3": 0.9,
+      "verification_status": "provisional"
+    },
+    "fillet_corner_single": {
+      "label": "Single-run fillet weld, corner joint",
+      "F2_range": [
+        0.67,
+        0.9
+      ],
+      "F3": 0.67,
+      "verification_status": "checked (team reviewer, EN 1011-2:2001+A1:2003 Table D.1: F2 0.9 to 0.67, F3 0.67)",
+      "note": "Table D.1 gives a RANGE for F2; the user must enter a value inside it."
+    },
+    "fillet_T_single": {
+      "label": "Single-run fillet weld, T-joint",
+      "F2_range": [
+        0.45,
+        0.67
+      ],
+      "F3": 0.67,
+      "verification_status": "provisional",
+      "note": "Table D.1 gives a RANGE for F2; the user must enter a value inside it."
+    }
+  },
+  "default_joint_type": "butt_between_runs",
+  "default_joint_type_reason": "Target application is multi-pass MAG butt welding; the next-pass estimate concerns runs laid between other runs. For a root run or another configuration, choose the matching row of Table D.1.",
+  "thermal_efficiency_MAG": {
+    "candidates": {
+      "0.85": "EN 1011-2:2001+A1:2003, Annex D, p. 44 — MAG (process 135), the convention of the t8/5 formula used here (checked against the standard text by a team reviewer)",
+      "0.80": "EN 1011-1:2009, Table 1 — MAG; a DIFFERENT standard's convention, kept as an alternative sensitivity case"
+    },
+    "default": 0.85,
+    "default_reason": "WeldSense's t8/5 calculation is an EN 1011-2 Annex D calculation, so it uses Annex D's own efficiency for MAG (0.85). This choice follows the standard text, not the size of any error.",
+    "verification_status": "checked (team reviewer read EN 1011-2:2001+A1:2003 Annex D p. 44: MAG 135 = 0.85; covered electrode 111 = 0.85; SAW 121 = 1.0)",
+    "alternative": {
+      "value": 0.8,
+      "source": "EN 1011-1:2009 Table 1",
+      "role": "sensitivity case only"
+    }
+  }
+}

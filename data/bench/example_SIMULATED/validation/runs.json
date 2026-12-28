@@ -1,0 +1,72 @@
+[
+  {
+    "file": "sim_run_101.csv",
+    "ambient_C": 32.5,
+    "target_C": 150,
+    "kind": "SIMULATED",
+    "notes": "SIMULATED example run \u2014 not a measurement; fan on 248 s after heater off"
+  },
+  {
+    "file": "sim_run_102.csv",
+    "ambient_C": 25.4,
+    "target_C": 150,
+    "kind": "SIMULATED",
+    "notes": "SIMULATED example run \u2014 not a measurement"
+  },
+  {
+    "file": "sim_run_103.csv",
+    "ambient_C": 26.8,
+    "target_C": 150,
+    "kind": "SIMULATED",
+    "notes": "SIMULATED example run \u2014 not a measurement; fan on 104 s after heater off"
+  },
+  {
+    "file": "sim_run_104.csv",
+    "ambient_C": 31.5,
+    "target_C": 150,
+    "kind": "SIMULATED",
+    "notes": "SIMULATED example run \u2014 not a measurement"
+  },
+  {
+    "file": "sim_run_105.csv",
+    "ambient_C": 29.7,
+    "target_C": 150,
+    "kind": "SIMULATED",
+    "notes": "SIMULATED example run \u2014 not a measurement"
+  },
+  {
+    "file": "sim_run_106.csv",
+    "ambient_C": 32.8,
+    "target_C": 150,
+    "kind": "SIMULATED",
+    "notes": "SIMULATED example run \u2014 not a measurement; fan on 89 s after heater off"
+  },
+  {
+    "file": "sim_run_107.csv",
+    "ambient_C": 29.8,
+    "target_C": 150,
+    "kind": "SIMULATED",
+    "notes": "SIMULATED example run \u2014 not a measurement"
+  },
+  {
+    "file": "sim_run_108.csv",
+    "ambient_C": 31.7,
+    "target_C": 150,
+    "kind": "SIMULATED",
+    "notes": "SIMULATED example run \u2014 not a measurement"
+  },
+  {
+    "file": "sim_run_109.csv",
+    "ambient_C": 28.9,
+    "target_C": 150,
+    "kind": "SIMULATED",
+    "notes": "SIMULATED example run \u2014 not a measurement"
+  },
+  {
+    "file": "sim_run_110.csv",
+    "ambient_C": 32.4,
+    "target_C": 150,
+    "kind": "SIMULATED",
+    "notes": "SIMULATED example run \u2014 not a measurement"
+  }
+]

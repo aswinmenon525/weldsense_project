@@ -1,0 +1,3 @@
+2026-12-17T12:07:46 [ESP32 t=—] port COM4 opened at 115200 baud by the WeldSense dashboard
+2026-12-17T12:07:48 [ESP32 t=—] # CSV output
+2026-12-17T12:07:59 [ESP32 t=301.5 s] CONNECTION ERROR — recording stopped: SerialException: ClearCommError failed (PermissionError(13, 'Access is denied.', None, 5))

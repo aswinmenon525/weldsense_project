@@ -1,0 +1,70 @@
+{
+  "_readme": "WeldSense material database. Every value names its source. 'team_verified' must be set to true by the team after checking the value against the cited document. Values were entered from the cited sources by the WeldSense developer and have NOT yet been re-checked by the team.",
+  "sources": {
+    "EN1993-1-2": {
+      "citation": "EN 1993-1-2:2005 Eurocode 3: Design of steel structures - Part 1-2: General rules - Structural fire design, Section 3.4.1 (thermal properties of carbon steel) and 3.2.2 (unit mass).",
+      "note": "Generic carbon steel (covers grades S235-S460 incl. S355); temperature-dependent formulas for 20-1200 C. Not grade-specific.",
+      "team_verified": false
+    },
+    "Atlas-304": {
+      "citation": "Atlas Steels, Grade Data Sheet 304 / 304L / 304H (physical properties table, typical values for annealed material).",
+      "note": "Typical datasheet values, not guaranteed minima. Conductivity given at 100 C and 500 C only.",
+      "team_verified": false
+    },
+    "ASM-6061T6": {
+      "citation": "ASM Aerospace Specification Metals Inc., 'Aluminum 6061-T6; 6061-T651' property page (asm.matweb.com).",
+      "note": "Room-temperature typical values.",
+      "team_verified": false
+    }
+  },
+  "materials": {
+    "S355": {
+      "family": "Carbon steel",
+      "grade": "S355 (EN 10025-2)",
+      "status": "literature_benchmarked",
+      "status_note": "t8/5 estimated with EN 1011-2 and benchmarked against published measurements (preliminary). Plate-cooling prediction is fitted to measured temperatures.",
+      "ferritic": true,
+      "t85_model": "EN1011-2",
+      "density": {"value": 7850, "unit": "kg/m3", "source": "EN1993-1-2"},
+      "conductivity": {"formula": "EN1993_lambda", "unit": "W/(m K)", "range_C": [20, 1200], "source": "EN1993-1-2"},
+      "specific_heat": {"formula": "EN1993_cp", "unit": "J/(kg K)", "range_C": [20, 1200], "source": "EN1993-1-2"},
+      "expansion": {"formula": "EN1993_strain", "unit": "1/K (mean, from strain)", "range_C": [20, 750], "source": "EN1993-1-2"},
+      "solidus_C": null,
+      "liquidus_C": null,
+      "melting_note": "Grade- and composition-dependent; not included because no grade-specific source was entered.",
+      "metallurgy_note": "Ferritic structural steel. The 800-500 C cooling time (t8/5) governs the heat-affected-zone microstructure (ferrite/bainite/martensite share) and therefore hardness and toughness."
+    },
+    "AISI304": {
+      "family": "Stainless steel (austenitic)",
+      "grade": "AISI 304 (1.4301)",
+      "status": "experimental",
+      "status_note": "No published 304 thermal-cycle measurements were found to benchmark against. Outputs are advisory only.",
+      "ferritic": false,
+      "t85_model": "Rosenthal",
+      "density": {"value": 8000, "unit": "kg/m3", "source": "Atlas-304"},
+      "conductivity": {"points": [[100, 16.2], [500, 21.5]], "unit": "W/(m K)", "range_C": [100, 500], "source": "Atlas-304", "approximation": "Linear between the two datasheet points; held constant outside 100-500 C."},
+      "specific_heat": {"value": 500, "unit": "J/(kg K)", "range_C": [0, 100], "source": "Atlas-304", "approximation": "Room-temperature value used at all temperatures (limitation)."},
+      "expansion": {"value": 17.2e-6, "unit": "1/K (mean 0-100 C)", "source": "Atlas-304"},
+      "solidus_C": 1400,
+      "liquidus_C": 1450,
+      "melting_note": "Melting range 1400-1450 C (Atlas-304 datasheet).",
+      "metallurgy_note": "Austenitic: no ferrite-to-martensite transformation, so t8/5 is not the same quality indicator as for structural steel. The concern is time spent around 450-850 C (carbide precipitation / sensitisation) and distortion."
+    },
+    "AL6061T6": {
+      "family": "Aluminium alloy",
+      "grade": "6061-T6",
+      "status": "properties_only",
+      "status_note": "Material properties only. No aluminium thermal model or procedure limits are implemented; WeldSense gives no readiness status for this material.",
+      "ferritic": false,
+      "t85_model": null,
+      "density": {"value": 2700, "unit": "kg/m3", "source": "ASM-6061T6"},
+      "conductivity": {"value": 167, "unit": "W/(m K)", "source": "ASM-6061T6", "approximation": "Room-temperature value."},
+      "specific_heat": {"value": 896, "unit": "J/(kg K)", "source": "ASM-6061T6", "approximation": "Room-temperature value."},
+      "expansion": {"value": 23.6e-6, "unit": "1/K (mean 20-100 C)", "source": "ASM-6061T6"},
+      "solidus_C": 582,
+      "liquidus_C": 652,
+      "melting_note": "Solidus 582 C, liquidus 652 C (ASM).",
+      "metallurgy_note": "Heat-treatable alloy: welding heat locally over-ages the T6 temper and lowers strength. The steel t8/5 indicator does not apply."
+    }
+  }
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "file": "run_20261217_111145.csv",
+    "ambient_C": 26.0,
+    "ambient_confirmed": true,
+    "target_C": 70.0,
+    "target_confirmed": true,
+    "sensor": "K-type thermocouple + MAX6675, ESP32, 0.5 s",
+    "notes": "",
+    "kind": "MEASURED",
+    "recorded_on": "2026-12-17",
+    "heater_state_source": "operator-reported via WeldSense dashboard buttons (keys h/o/f sent to the ESP32, which records them with its own clock)",
+    "recorded_by": "WeldSense dashboard live serial",
+    "rows": 6110,
+    "recording_complete": true
+  },
+  {
+    "file": "run_20261217_120257.csv",
+    "ambient_C": 26.0,
+    "ambient_confirmed": true,
+    "target_C": 70.0,
+    "target_confirmed": true,
+    "sensor": "K-type thermocouple + MAX6675, ESP32, 0.5 s",
+    "notes": "",
+    "kind": "MEASURED",
+    "recorded_on": "2026-12-17",
+    "heater_state_source": "operator-reported via WeldSense dashboard buttons (keys h/o/f sent to the ESP32, which records them with its own clock)",
+    "recorded_by": "WeldSense dashboard live serial",
+    "rows": 22,
+    "recording_complete": true
+  },
+  {
+    "file": "run_20261218_162238.csv",
+    "ambient_C": 26.0,
+    "ambient_confirmed": true,
+    "target_C": 70.0,
+    "target_confirmed": true,
+    "sensor": "K-type thermocouple + MAX6675, ESP32, 0.5 s",
+    "notes": "",
+    "kind": "MEASURED",
+    "recorded_on": "2026-12-18",
+    "heater_state_source": "operator-reported via WeldSense dashboard buttons (keys h/o/f sent to the ESP32, which records them with its own clock)",
+    "recorded_by": "WeldSense dashboard live serial",
+    "rows": 7249,
+    "recording_complete": true,
+    "settings_at_connect": {
+      "ambient_C": 28.0,
+      "ambient_confirmed": false,
+      "target_C": 150.0,
+      "target_confirmed": false
+    },
+    "settings_changes": [
+      {
+        "changed_at": "2026-12-18T16:25:43",
+        "esp32_t_s": 183.5,
+        "changes": {
+          "ambient_C": [
+            28.0,
+            26.0
+          ],
+          "ambient_confirmed": [
+            false,
+            true
+          ]
+        }
+      },
+      {
+        "changed_at": "2026-12-18T16:25:55",
+        "esp32_t_s": 196.0,
+        "changes": {
+          "target_C": [
+            150.0,
+            70.0
+          ],
+          "target_confirmed": [
+            false,
+            true
+          ]
+        }
+      }
+    ]
+  }
+]

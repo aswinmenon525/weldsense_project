@@ -1,0 +1,18 @@
+source_id,setup_group,filler,thickness_mm,hss_joined,target_t85_s,preheat_C,arc_type,current_A,voltage_V,arc_energy_kJ_mm,t85_measured_s
+braetz2023,solid_10mm,solid wire,10,S690QL,5,25,pulse,214,25.0,0.82,5.7
+braetz2023,solid_10mm,solid wire,10,S700MC/S960QL,5,120,short circuit,207,22.6,0.61,5.2
+braetz2023,solid_10mm,solid wire,10,S960QL,8,120,globular,255,24.7,0.79,7.7
+braetz2023,solid_10mm,solid wire,10,S690QL,12,25,spray,307,28.2,1.21,11.7
+braetz2023,solid_10mm,solid wire,10,S700MC,12,120,spray,272,28.3,0.97,13.0
+braetz2023,solid_20mm,solid wire,20,S690QL,5,170,pulse,208,25.3,0.81,4.3
+braetz2023,solid_20mm,solid wire,20,S960QL,5,150,globular,247,25.0,0.83,5.2
+braetz2023,solid_20mm,solid wire,20,S690QL,8,170,spray,304,28.3,1.20,7.3
+braetz2023,solid_20mm,solid wire,20,S960QL,8,150,spray,311,27.3,1.13,8.6
+braetz2023,cored_10mm,metal cored wire,10,S690QL/S960QL,5,25,spray,298,25.9,1.03,6.6
+braetz2023,cored_10mm,metal cored wire,10,S960QL,5,120,globular,187,29.8,0.74,5.4
+braetz2023,cored_10mm,metal cored wire,10,S960QL,8,120,spray,218,29.2,0.85,8.3
+braetz2023,cored_10mm,metal cored wire,10,S690QL,12,25,spray,325,26.7,1.19,9.9
+braetz2023,cored_20mm,metal cored wire,20,S690QL,5,170,spray,290,25.9,1.00,5.4
+braetz2023,cored_20mm,metal cored wire,20,S960QL,5,150,globular,232,29.4,0.91,5.1
+braetz2023,cored_20mm,metal cored wire,20,S690QL,8,170,spray,321,26.8,1.17,7.8
+braetz2023,cored_20mm,metal cored wire,20,S960QL,8,150,spray,312,29.1,1.21,8.7

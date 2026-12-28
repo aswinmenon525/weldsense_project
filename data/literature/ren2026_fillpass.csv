@@ -1,0 +1,4 @@
+source_id,setup_group,heat_input_label_kJ_mm,thickness_mm,travel_speed_mm_s,power_kW,interpass_low_C,interpass_high_C,arc_efficiency_paper,cr85_measured_C_s,cr85_sd_C_s
+ren2026,ren_x70,0.9,19.0,6.3,5.9,75,80,0.88,68,6
+ren2026,ren_x70,0.7,19.0,8.4,5.9,69,75,0.88,99,10
+ren2026,ren_x70,0.5,19.0,13.2,7.0,65,71,0.88,160,24

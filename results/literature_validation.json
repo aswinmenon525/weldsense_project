@@ -1,0 +1,504 @@
+{
+  "what_this_is": "SENSITIVITY ANALYSIS of the EN 1011-2 t8/5 estimate against PUBLISHED mean values (and 3 DERIVED values), for every combination of the MAG thermal-efficiency convention and the Table D.1 shape factor. MAPE is an average over a dataset, not an error band for one estimate. PROVISIONAL: no final accuracy claim until the conventions are verified.",
+  "conventions": {
+    "thermal_efficiency_MAG": {
+      "values": [
+        0.8,
+        0.85
+      ],
+      "primary": 0.85,
+      "status": "0.85 checked in EN 1011-2:2001+A1:2003 Annex D p. 44 (MAG 135) by a team reviewer; 0.80 = EN 1011-1:2009 Table 1, sensitivity case",
+      "selection_rule": "primary = the convention of the EN 1011-2 formula; not selected by MAPE; configurable"
+    },
+    "shape_factors": {
+      "values": {
+        "F=1.0 (bead on plate)": 1.0,
+        "F=0.9 (butt, between runs)": 0.9
+      },
+      "status": "provisional (Table D.1 values as commonly published)"
+    },
+    "dataset_joint_configuration": {
+      "Brätz 2023": {
+        "joint_type": "butt_between_runs",
+        "status": "provisional",
+        "basis": "paper: multi-pass MAG butt welds (single-/double-V), t8/5 by IR camera 'on the solidified weld beads'; which beads is not stated (root not distinguished)",
+        "applicable_F": 0.9
+      },
+      "Ren 2026": {
+        "joint_type": "pending",
+        "status": "pending",
+        "basis": "joint configuration not yet checked in the paper",
+        "applicable_F": null
+      },
+      "Rogalski 2023": {
+        "joint_type": "bead_on_plate",
+        "status": "provisional",
+        "basis": "paper: bead-on-plate welds (underwater local dry cavity)",
+        "applicable_F": 1.0
+      }
+    },
+    "efficiency_application": "eta applied to Brätz arc energy (given without efficiency, ISO/TR 18491) and to Ren arc energy P/v (the paper's own eta 0.88 is not used, for one consistent convention); Rogalski heat input used as given."
+  },
+  "primary": {
+    "Brätz 2023": {
+      "available": true,
+      "eta": 0.85,
+      "F2_F3": 0.9,
+      "n": 17,
+      "MAPE_pct": 11.908133553101175,
+      "median_APE_pct": 11.008828346935955,
+      "max_APE_pct": 21.646783449109044,
+      "bias_pct": 0.38636769637322094,
+      "MAE_s": 0.8452671544273329,
+      "share_within_20pct": 0.8235294117647058,
+      "is_applicable_configuration": true,
+      "status": "PROVISIONAL — eta checked (Annex D); Table D.1 butt factor and this dataset's configuration not yet confirmed"
+    },
+    "Ren 2026": {
+      "available": false,
+      "reason": "joint configuration pending verification"
+    }
+  },
+  "sensitivity": {
+    "combinations": {
+      "eta=0.80, F=1.0 (bead on plate)": {
+        "eta": 0.8,
+        "F2_F3": 1.0,
+        "per_paper": {
+          "Brätz 2023": {
+            "n": 17,
+            "MAPE_pct": 12.348147476151128,
+            "median_APE_pct": 12.411611137314868,
+            "max_APE_pct": 27.2123225611598,
+            "bias_pct": 1.7331935885762344,
+            "MAE_s": 0.8586797309083978,
+            "share_within_20pct": 0.8823529411764706,
+            "is_applicable_configuration": false
+          },
+          "Ren 2026": {
+            "n": 3,
+            "MAPE_pct": 18.354708914845226,
+            "median_APE_pct": 13.191031265130054,
+            "max_APE_pct": 36.520027230409745,
+            "bias_pct": 18.354708914845226,
+            "MAE_s": 0.44021450213887786,
+            "share_within_20pct": 0.6666666666666666,
+            "is_applicable_configuration": "pending verification"
+          }
+        },
+        "by_thickness_brätz": {
+          "10 mm": {
+            "n": 9,
+            "MAPE_pct": 11.435702016221581,
+            "median_APE_pct": 12.411611137314868,
+            "max_APE_pct": 19.350488963822322,
+            "bias_pct": -1.8982296557919471,
+            "MAE_s": 0.8816819825583532,
+            "share_within_20pct": 1.0
+          },
+          "20 mm": {
+            "n": 8,
+            "MAPE_pct": 13.374648618571868,
+            "median_APE_pct": 12.350132625994707,
+            "max_APE_pct": 27.2123225611598,
+            "bias_pct": 5.818544738490438,
+            "MAE_s": 0.832802197802198,
+            "share_within_20pct": 0.75
+          }
+        },
+        "self_calibration": {
+          "raw_EN1011_all_in_air": {
+            "n": 20,
+            "MAPE_pct": 13.249131691955242,
+            "median_APE_pct": 12.555938194652132,
+            "max_APE_pct": 36.520027230409745,
+            "bias_pct": 4.226420887516584,
+            "MAE_s": 0.7959099465929698,
+            "share_within_20pct": 0.85
+          },
+          "within_setup_group": {
+            "n": 20,
+            "MAPE_pct": 13.193108860088833,
+            "median_APE_pct": 10.345127446198902,
+            "max_APE_pct": 26.971902390952067,
+            "bias_pct": 0.551218849495939,
+            "MAE_s": 0.8511880839922086,
+            "share_within_20pct": 0.75
+          },
+          "any_other_condition": {
+            "n": 20,
+            "MAPE_pct": 14.62461406879289,
+            "median_APE_pct": 13.634768456839005,
+            "max_APE_pct": 34.76977047104552,
+            "bias_pct": 1.1584743513152964,
+            "MAE_s": 0.9309860880886912,
+            "share_within_20pct": 0.7
+          },
+          "leave_setup_group_out": {
+            "n": 20,
+            "MAPE_pct": 14.92819426918054,
+            "median_APE_pct": 15.945412599203253,
+            "max_APE_pct": 35.9763577826787,
+            "bias_pct": 0.5578526544499948,
+            "MAE_s": 0.964963950797779,
+            "share_within_20pct": 0.65
+          },
+          "leave_paper_out": {
+            "n": 20,
+            "MAPE_pct": 14.451276811628318,
+            "median_APE_pct": 11.936888084992002,
+            "max_APE_pct": 35.9763577826787,
+            "bias_pct": -5.921674727012061,
+            "MAE_s": 0.9973250897326441,
+            "share_within_20pct": 0.7
+          },
+          "schemes_better_than_raw": [
+            "within_setup_group"
+          ]
+        }
+      },
+      "eta=0.80, F=0.9 (butt, between runs)": {
+        "eta": 0.8,
+        "F2_F3": 0.9,
+        "per_paper": {
+          "Brätz 2023": {
+            "n": 17,
+            "MAPE_pct": 13.207888313197245,
+            "median_APE_pct": 12.554112554112542,
+            "max_APE_pct": 25.771735241502693,
+            "bias_pct": -8.440125770281387,
+            "MAE_s": 1.0326433097791914,
+            "share_within_20pct": 0.7058823529411765,
+            "is_applicable_configuration": true
+          },
+          "Ren 2026": {
+            "n": 3,
+            "MAPE_pct": 9.97406374062985,
+            "median_APE_pct": 5.182238575903715,
+            "max_APE_pct": 22.868024507368787,
+            "bias_pct": 6.519238023360706,
+            "MAE_s": 0.23804290902970418,
+            "share_within_20pct": 0.6666666666666666,
+            "is_applicable_configuration": "pending verification"
+          }
+        },
+        "by_thickness_brätz": {
+          "10 mm": {
+            "n": 9,
+            "MAPE_pct": 14.526357524796838,
+            "median_APE_pct": 15.864521328818292,
+            "max_APE_pct": 25.71997540325466,
+            "bias_pct": -11.708406690212751,
+            "MAE_s": 1.2139815742604618,
+            "share_within_20pct": 0.6666666666666666
+          },
+          "20 mm": {
+            "n": 8,
+            "MAPE_pct": 11.724610450147699,
+            "median_APE_pct": 11.191849176464554,
+            "max_APE_pct": 25.771735241502693,
+            "bias_pct": -4.763309735358605,
+            "MAE_s": 0.8286377622377625,
+            "share_within_20pct": 0.75
+          }
+        },
+        "self_calibration": {
+          "raw_EN1011_all_in_air": {
+            "n": 20,
+            "MAPE_pct": 12.722814627312136,
+            "median_APE_pct": 11.191849176464554,
+            "max_APE_pct": 25.771735241502693,
+            "bias_pct": -6.196221201235073,
+            "MAE_s": 0.9134532496667683,
+            "share_within_20pct": 0.7
+          },
+          "within_setup_group": {
+            "n": 20,
+            "MAPE_pct": 13.19310886008883,
+            "median_APE_pct": 10.345127446198902,
+            "max_APE_pct": 26.971902390952067,
+            "bias_pct": 0.5512188494959391,
+            "MAE_s": 0.8511880839922081,
+            "share_within_20pct": 0.75
+          },
+          "any_other_condition": {
+            "n": 20,
+            "MAPE_pct": 14.62461406879288,
+            "median_APE_pct": 13.634768456838996,
+            "max_APE_pct": 34.76977047104552,
+            "bias_pct": 1.1584743513152962,
+            "MAE_s": 0.9309860880886902,
+            "share_within_20pct": 0.7
+          },
+          "leave_setup_group_out": {
+            "n": 20,
+            "MAPE_pct": 14.92819426918054,
+            "median_APE_pct": 15.945412599203252,
+            "max_APE_pct": 35.97635778267872,
+            "bias_pct": 0.5578526544499951,
+            "MAE_s": 0.964963950797779,
+            "share_within_20pct": 0.65
+          },
+          "leave_paper_out": {
+            "n": 20,
+            "MAPE_pct": 14.451276811628315,
+            "median_APE_pct": 11.936888084992004,
+            "max_APE_pct": 35.97635778267872,
+            "bias_pct": -5.921674727012045,
+            "MAE_s": 0.9973250897326436,
+            "share_within_20pct": 0.7
+          },
+          "schemes_better_than_raw": []
+        }
+      },
+      "eta=0.85, F=1.0 (bead on plate)": {
+        "eta": 0.85,
+        "F2_F3": 1.0,
+        "per_paper": {
+          "Brätz 2023": {
+            "n": 17,
+            "MAPE_pct": 15.460740396721333,
+            "median_APE_pct": 12.369409660107339,
+            "max_APE_pct": 35.16309272123226,
+            "bias_pct": 11.540408551525799,
+            "MAE_s": 1.026904876481755,
+            "share_within_20pct": 0.7647058823529411,
+            "is_applicable_configuration": false
+          },
+          "Ren 2026": {
+            "n": 3,
+            "MAPE_pct": 25.751878222023027,
+            "median_APE_pct": 20.265470719200664,
+            "max_APE_pct": 45.05252893231031,
+            "bias_pct": 25.751878222023027,
+            "MAE_s": 0.6618334863597526,
+            "share_within_20pct": 0.3333333333333333,
+            "is_applicable_configuration": "pending verification"
+          }
+        },
+        "by_thickness_brätz": {
+          "10 mm": {
+            "n": 9,
+            "MAPE_pct": 13.794230387377986,
+            "median_APE_pct": 6.827573313978293,
+            "max_APE_pct": 34.735512931814974,
+            "bias_pct": 10.747701677641096,
+            "MAE_s": 1.0295626909856839,
+            "share_within_20pct": 0.7777777777777778
+          },
+          "20 mm": {
+            "n": 8,
+            "MAPE_pct": 17.3355641572326,
+            "median_APE_pct": 15.159976134092098,
+            "max_APE_pct": 35.16309272123226,
+            "bias_pct": 12.432203784646084,
+            "MAE_s": 1.023914835164835,
+            "share_within_20pct": 0.75
+          }
+        },
+        "self_calibration": {
+          "raw_EN1011_all_in_air": {
+            "n": 20,
+            "MAPE_pct": 17.004411070516586,
+            "median_APE_pct": 12.85570062069544,
+            "max_APE_pct": 45.05252893231031,
+            "bias_pct": 13.672129002100382,
+            "MAE_s": 0.9721441679634545,
+            "share_within_20pct": 0.7
+          },
+          "within_setup_group": {
+            "n": 20,
+            "MAPE_pct": 13.193108860088836,
+            "median_APE_pct": 10.345127446198912,
+            "max_APE_pct": 26.97190239095209,
+            "bias_pct": 0.5512188494959329,
+            "MAE_s": 0.8511880839922087,
+            "share_within_20pct": 0.75
+          },
+          "any_other_condition": {
+            "n": 20,
+            "MAPE_pct": 12.490426921925708,
+            "median_APE_pct": 10.108492593594235,
+            "max_APE_pct": 29.583342468728613,
+            "bias_pct": 0.9943382687986754,
+            "MAE_s": 0.8029933870293149,
+            "share_within_20pct": 0.8
+          },
+          "leave_setup_group_out": {
+            "n": 20,
+            "MAPE_pct": 14.918377059944367,
+            "median_APE_pct": 14.461544261417533,
+            "max_APE_pct": 34.769770471045476,
+            "bias_pct": 1.6808191093378397,
+            "MAE_s": 0.9713789397611043,
+            "share_within_20pct": 0.65
+          },
+          "leave_paper_out": {
+            "n": 20,
+            "MAPE_pct": 13.161628865698102,
+            "median_APE_pct": 11.885807697222383,
+            "max_APE_pct": 34.769770471045476,
+            "bias_pct": -3.6410091205141804,
+            "MAE_s": 0.8742949642443575,
+            "share_within_20pct": 0.75
+          },
+          "schemes_better_than_raw": [
+            "within_setup_group",
+            "any_other_condition",
+            "leave_setup_group_out",
+            "leave_paper_out"
+          ]
+        }
+      },
+      "eta=0.85, F=0.9 (butt, between runs)": {
+        "eta": 0.85,
+        "F2_F3": 0.9,
+        "per_paper": {
+          "Brätz 2023": {
+            "n": 17,
+            "MAPE_pct": 11.908133553101175,
+            "median_APE_pct": 11.008828346935955,
+            "max_APE_pct": 21.646783449109044,
+            "bias_pct": 0.38636769637322094,
+            "MAE_s": 0.8452671544273329,
+            "share_within_20pct": 0.8235294117647058,
+            "is_applicable_configuration": true
+          },
+          "Ren 2026": {
+            "n": 3,
+            "MAPE_pct": 13.176690399820728,
+            "median_APE_pct": 8.238923647280595,
+            "max_APE_pct": 30.54727603907928,
+            "bias_pct": 13.176690399820728,
+            "MAE_s": 0.28508121318426466,
+            "share_within_20pct": 0.6666666666666666,
+            "is_applicable_configuration": "pending verification"
+          }
+        },
+        "by_thickness_brätz": {
+          "10 mm": {
+            "n": 9,
+            "MAPE_pct": 11.44090054243624,
+            "median_APE_pct": 11.008828346935955,
+            "max_APE_pct": 21.26196163863348,
+            "bias_pct": -0.32706849012301054,
+            "MAE_s": 0.8724910386158198,
+            "share_within_20pct": 0.8888888888888888
+          },
+          "20 mm": {
+            "n": 8,
+            "MAPE_pct": 12.433770690099223,
+            "median_APE_pct": 11.809814323607434,
+            "max_APE_pct": 21.646783449109044,
+            "bias_pct": 1.1889834061814808,
+            "MAE_s": 0.814640284715285,
+            "share_within_20pct": 0.75
+          }
+        },
+        "self_calibration": {
+          "raw_EN1011_all_in_air": {
+            "n": 20,
+            "MAPE_pct": 12.098417080109106,
+            "median_APE_pct": 9.623875997108275,
+            "max_APE_pct": 30.54727603907928,
+            "bias_pct": 2.304916101890347,
+            "MAE_s": 0.7612392632408727,
+            "share_within_20pct": 0.8
+          },
+          "within_setup_group": {
+            "n": 20,
+            "MAPE_pct": 13.19310886008883,
+            "median_APE_pct": 10.345127446198912,
+            "max_APE_pct": 26.971902390952067,
+            "bias_pct": 0.5512188494959297,
+            "MAE_s": 0.8511880839922086,
+            "share_within_20pct": 0.75
+          },
+          "any_other_condition": {
+            "n": 20,
+            "MAPE_pct": 12.490426921925712,
+            "median_APE_pct": 10.108492593594242,
+            "max_APE_pct": 29.583342468728613,
+            "bias_pct": 0.9943382687986722,
+            "MAE_s": 0.8029933870293151,
+            "share_within_20pct": 0.8
+          },
+          "leave_setup_group_out": {
+            "n": 20,
+            "MAPE_pct": 14.918377059944362,
+            "median_APE_pct": 14.461544261417522,
+            "max_APE_pct": 34.769770471045476,
+            "bias_pct": 1.6808191093378333,
+            "MAE_s": 0.9713789397611043,
+            "share_within_20pct": 0.65
+          },
+          "leave_paper_out": {
+            "n": 20,
+            "MAPE_pct": 13.1616288656981,
+            "median_APE_pct": 11.88580769722239,
+            "max_APE_pct": 34.769770471045476,
+            "bias_pct": -3.6410091205141746,
+            "MAE_s": 0.8742949642443572,
+            "share_within_20pct": 0.75
+          },
+          "schemes_better_than_raw": []
+        }
+      }
+    },
+    "per_paper_MAPE_range_pct": {
+      "Brätz 2023": {
+        "min": 11.908133553101175,
+        "max": 15.460740396721333,
+        "n": 17,
+        "status": "PROVISIONAL — joint factor / configuration not yet confirmed"
+      },
+      "Ren 2026": {
+        "min": 9.97406374062985,
+        "max": 25.751878222023027,
+        "n": 3,
+        "status": "PROVISIONAL — joint configuration pending; t8/5 derived from mean cooling rates"
+      }
+    }
+  },
+  "rogalski_underwater_separate": {
+    "value_type": "PUBLISHED mean of 3-7 thermocouple readings (Table 6), underwater",
+    "configuration": "bead on plate, F = 1.0 (provisional)",
+    "efficiency": "heat input used as given — the efficiency convention does not apply",
+    "EN 1011-2": {
+      "n": 12,
+      "MAPE_pct": 346.7917495733868,
+      "median_APE_pct": 73.43029017525721,
+      "max_APE_pct": 1990.732109617381,
+      "bias_pct": 346.7917495733868,
+      "MAE_s": 15.740721902209271,
+      "share_within_20pct": 0.08333333333333333
+    },
+    "note": "Underwater local-dry-cavity welding cools far faster than welding in air; EN 1011-2 is not intended for it. Shown only to illustrate the limits of the formula."
+  },
+  "preheat_observation": {
+    "rows": [
+      3,
+      4
+    ],
+    "row_a": "S690QL, solid wire, 10 mm, target 12 s, preheat 25 °C, E 1.21 kJ/mm -> 11.7 s",
+    "row_b": "S700MC, solid wire, 10 mm, target 12 s, preheat 120 °C, E 0.97 kJ/mm -> 13.0 s",
+    "statement": "Observed trend only: the higher-preheat condition reached a longer mean t8/5 despite lower arc energy. The two conditions also differ in steel grade and arc energy, so this does not isolate the effect of preheat. The preheat effect itself is built into EN 1011-2 (T0 term).",
+    "excluded_pairs": "Other preheat pairs in Table 3 differ in target t8/5 (5 s vs 8 s), arc type and grade; they are not used."
+  },
+  "self_calibration_conclusion": {
+    "schemes_better_than_raw_per_combination": {
+      "eta=0.80, F=1.0 (bead on plate)": [
+        "within_setup_group"
+      ],
+      "eta=0.80, F=0.9 (butt, between runs)": [],
+      "eta=0.85, F=1.0 (bead on plate)": [
+        "within_setup_group",
+        "any_other_condition",
+        "leave_setup_group_out",
+        "leave_paper_out"
+      ],
+      "eta=0.85, F=0.9 (butt, between runs)": []
+    },
+    "statement": "Self-calibration improves on raw EN 1011-2 only under: eta=0.80, F=1.0 (bead on plate): within_setup_group; eta=0.80, F=0.9 (butt, between runs): none; eta=0.85, F=1.0 (bead on plate): within_setup_group, any_other_condition, leave_setup_group_out, leave_paper_out; eta=0.85, F=0.9 (butt, between runs): none. It is not used in WeldSense V1."
+  }
+}

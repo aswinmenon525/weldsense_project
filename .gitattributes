@@ -1,0 +1,2 @@
+# Raw bench recordings are identified by their SHA-256 hash: never convert their line endings.
+data/bench/** -text

@@ -1,0 +1,8 @@
+{
+  "kg_per_kWh": 0.675,
+  "source": "CEA CO2 Baseline Database for the Indian Power Sector, Version 22.0 (weighted average grid emission factor)",
+  "financial_year": "FY 2025-26",
+  "published": "August 2026",
+  "entered_by": "WeldSense team (value supplied by the team; keep a link or screenshot of the CEA page as evidence)",
+  "previous": {"kg_per_kWh": 0.710, "source": "CEA Version 21.0", "financial_year": "FY 2024-25"}
+}

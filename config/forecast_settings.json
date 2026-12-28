@@ -1,0 +1,44 @@
+{
+  "version": "dev-3",
+  "frozen": false,
+  "frozen_on": null,
+  "note": "Development settings. Freeze them (scripts/bench_protocol.py freeze) BEFORE analysing independent validation runs; never change them afterwards for that validation set.",
+  "model": "newton_radiation",
+  "window_s": 180.0,
+  "min_points": 5,
+  "min_excess_over_ambient_C": 8.0,
+  "max_horizon_s": 7200.0,
+  "evaluation": {
+    "primary_prediction_s_after_peak": 300.0,
+    "note": "PRIMARY run-level metric: ONE prediction per run — the first prediction available at or after this many seconds after the PEAK (highest 5-reading average after the heater is switched off) — compared with the time the run actually took to reach target_C. Fixed before validation and frozen with the settings. Repeated checkpoints every 15 s are secondary (not independent)."
+  },
+  "quality": {
+    "high": {
+      "min_points": 20,
+      "min_span_s": 30.0,
+      "max_rmse_C": 1.0,
+      "max_extrapolation_ratio": 3.0
+    },
+    "medium": {
+      "min_points": 10,
+      "min_span_s": 15.0,
+      "max_rmse_C": 2.5,
+      "max_extrapolation_ratio": 6.0
+    },
+    "low": {
+      "min_points": 5,
+      "min_span_s": 5.0
+    }
+  },
+  "changes": [
+    "dev-2 (2026-12-16): max_horizon_s 3600 -> 7200 after the first live trial run took about 43 min to cool from 125 °C to 70 °C, so 1 h was too short to show an estimate early in the cool-down. Fit model, window and quality criteria unchanged.",
+    "dev-3 (2026-12-17): (1) settled_check added: no time estimate while cooling is still speeding up just after the peak. On the two real development runs (16 Dec) it removed the worst early estimates (run 1: worst error in the first 10 min after the peak 30.7 % -> 10.1 %; run 2: mean error 21.5 % -> 15.6 %); first estimate now about 3-4.5 min after the peak instead of 1.5 min. (2) Primary validation point moved from 60 s after heater-off to the first prediction at or after 300 s after the peak: on both real runs the block was still rising 60 s after switch-off, so no prediction existed there. 300 s = earliest round delay giving a prediction on both runs; chosen before validation, NOT tuned for the best error. (3) fit_from_peak tried and NOT adopted (made run 1 worse). Two development runs only: this is development, not validation."
+  ],
+  "fit_from_peak": false,
+  "rate_change_min_span_s": 60.0,
+  "settled_check": {
+    "min_span_s": 60.0,
+    "max_rate_increase": 0.1,
+    "note": "no time estimate while the second half of the fit window cools more than 10 % faster than the first half (cooling still speeding up just after the peak; a Newton/radiation fit assumes it slows down)"
+  }
+}
