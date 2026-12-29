@@ -86,4 +86,4 @@ The status rules, efficiency assumptions, validation steps and live-mode behavio
 
 MIT. See [LICENSE](LICENSE).
 
-Team WeldSense: Ethan John Thoppil, Aswin Menon, Samuel John Saju and Deign Thomas. We used AI tools to help build the dashboard website.
+Team WeldSense: Ethan John Thoppil, Aswin Menon, Samuel John Saju and Deign Thomas.
