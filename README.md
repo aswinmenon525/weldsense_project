@@ -253,4 +253,4 @@ Two more papers used in the t8/5 sensitivity check, and what we took from each s
 
 MIT. See [LICENSE](LICENSE).
 
-Ethan John Thoppil (team lead), Aswin Menon, Samuel John Saju and Deign Thomas. We used AI tools to help build the dashboard website.
+Ethan John Thoppil (team lead), Aswin Menon, Samuel John Saju and Deign Thomas.
