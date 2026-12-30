@@ -4,21 +4,23 @@ The detailed rules, assumptions and limits behind the [README](../README.md).
 
 ## Two modes, never mixed
 
-| | **S355 Welding Application Mode** | **Bench Demonstration Mode** |
+| | **Welding Application Mode (S355)** | **Bench Demonstration Mode** |
 |---|---|---|
 | Temperature | plate temperature at the entered measurement point | **block** temperature (heated aluminium block) |
-| Limits | WPS limits entered by the user (or clearly marked example values) | demo target |
+| Limits | WPS limits entered by the user (or clearly marked example values) | demo target (70 °C in our demonstration; the dashboard starts at 150 °C, which suits only the simulated run) |
 | Status words | THERMAL READY · WAIT · PREHEAT REQUIRED · … | WAIT · **DEMO TARGET REACHED** |
-| Data today | simulated job, or replayed logs | simulated run, or replayed ESP32 logs |
-| What it shows | how the product works for welding | that the cooling predictor works on real hardware |
+| Data today | simulated job, or replayed logs; **no live connection to a welding machine** | **live ESP32 readings**, replayed ESP32 logs, or a simulated steel block that is not a model of our rig |
+| What it shows | the proposed use in multi-pass welding; not validated on real S355 welds | how the cooling predictor behaves on real hardware; not a weld |
+| Control | none: advice only | none: the heater is switched by hand |
 
 ## What it does
 
 1. **Sensor layer** (`weldsense/sensing.py`) — one reading format; checks for out-of-range, stale readings,
-   impossible jumps and dropouts; a Kalman filter for the displayed value (its lag is tested). Sources: simulated,
+   impossible jumps and dropouts; a Kalman filter for **one displayed value only** (its lag is tested). The forecast is
+   fitted to the valid raw readings, not to the filtered value. Sources: simulated,
    CSV replay, and **live ESP32 serial** in Bench mode (`weldsense/serial_live.py`, below).
 2. **Cooling predictor** (`weldsense/forecast.py`) — fits the measured cooling curve
-   `dT/dt = −a(T−Ta) − b[(T+273)^4 − (Ta+273)^4]` (a, b fitted; Ta entered) to the recent readings; updates with
+   `dT/dt = −a(T−Ta) − b[(T+273.15)^4 − (Ta+273.15)^4]` (a, b fitted by nonlinear least squares; Ta entered) to the recent readings; updates with
    every reading; refits on recent readings when the cooling rate changes. **No time is given while the cooling is
    still speeding up** (just after the peak, while heat spreads inside the block — the model assumes cooling slows
    down). Outputs: **time to the target temperature**, 5 s / 10 s forecasts, and **Forecast Quality
@@ -37,10 +39,15 @@ The detailed rules, assumptions and limits behind the [README](../README.md).
    without a location, or with an invalid sensor). Joint configuration from a Table D.1 dropdown (default: butt weld,
    runs between runs). Conventions provisional; literature shown as a provisional sensitivity range. 304 shows
    experimental thermal modelling only, not a t8/5 result. **Information only, never part of the status**.
+   t8/5 is the cooling time of the weld and heat-affected zone from 800 to 500 °C. It is **not** the waiting time to the
+   interpass limit, which comes from the cooling predictor (item 2).
 6. **Energy** (`weldsense/energy.py`) — arc energy U·I·t → per length → heat input (× thermal efficiency) ·
    grid electricity = arc energy ÷ power-source efficiency, or an optional grid-meter reading per pass (MEASURED;
    it replaces only the grid estimate — U, I, t, L, v stay ENTERED) → estimated CO₂ (CEA factor). Checks that
-   pass length ÷ arc-on time agrees with travel speed; pulsed MAG values labelled as estimates.
+   pass length ÷ arc-on time agrees with travel speed; pulsed MAG values labelled as estimates. Shielding gas, filler
+   metal and auxiliary equipment are not included. Example (24 V, 200 A, 60 s, power-source efficiency 0.85 ASSUMED,
+   0.675 kg CO₂/kWh): arc 0.080 kWh, grid 0.0941 kWh, 63.5 g CO₂. The thermal efficiency (also 0.85) is a different
+   quantity and is used only for heat input.
 7. **Copilot** (`weldsense/copilot.py`, `weldsense/gemini.py`) — Gemini **explains** the engine's fact sheet; it
    is instructed not to set or recommend parameters, and replies that do are rejected. Every number in a Gemini
    reply goes through a **quantity-level consistency check** (a current against currents, a temperature against
@@ -89,8 +96,11 @@ in grade and arc energy; observed trend only).
 
 **Cooling predictor on hardware: two full bench runs recorded, formal validation not yet done.** The runs are in
 `data/bench/live/` (heated aluminium block, target 70 °C). At the predefined point, 300 s after the peak, the predicted
-wait was 9.0 % too long on 17 Dec 2026 (171 s) and 0.8 % too short on 18 Dec 2026 (20 s). The settings are still dev-3
-and not frozen, so this is evidence, not a validation. The other file in that folder is a short recording that ended when the USB connection dropped.
+wait was 9.0 % too long on 17 Dec 2026 (171 s) and 0.8 % too short on 18 Dec 2026 (20 s). Forecast quality was LOW at
+both points. Repeated updates every 3 s (observations within two recordings, not independent trials) had a mean error of
+66 s and 87 s, against 189 s and 309 s for a straight line through the same 180 s; the worst single errors were 6.4 and
+5.5 minutes (`scripts/bench_results.py`, `results/bench_runs_summary.json`). The settings are still dev-3 and not frozen,
+so this is evidence, not a validation. They were chosen on two trial runs of 16 Dec 2026 that are not in this repository. The other file in that folder is a short recording that ended when the USB connection dropped.
 
 The validation protocol is ready (`scripts/bench_protocol.py`): record runs
 with the ESP32 rig → tune on development runs → `freeze` (settings hash, SHA-256 content hash of every development
@@ -127,7 +137,6 @@ validate welding t8/5, HAZ or interpass behaviour of a real weld.
   T-joint fillet range) against the standard text; record the result in `config/en1011_conventions.json`.
   (MAG efficiency 0.85 and the corner-fillet range 0.9–0.67 have been read in the standard by a team reviewer.)
 - Ren 2026 joint configuration (Table D.1 row) in the paper.
-- CEA emission factor (`config/emission_factor.json`: v22.0, FY 2025-26, 0.675 kg CO₂/kWh) — keep the CEA link.
 
 ## Live ESP32 input (Bench Demonstration mode)
 
@@ -172,5 +181,5 @@ every 1–5 s, and records the raw CSV, an events file and a `runs.json` entry a
   sensor, safety, real-weld meaning, validation, summary); other questions get a list of what it can answer instead of
   a guess. Gemini waits up to 30 s per model.
 - Tested with a simulated serial device (`tests/test_copilot_engine.py`, `tests/test_live_fixes.py`) and checked in a
-  browser against a fake ESP32 replaying the first real run. First hardware run: 16 Dec 2026 (trial, not validation).
+  browser against a fake ESP32 replaying the first real run. First hardware run: 16 Dec 2026 (trial, not validation; not in this repository).
 

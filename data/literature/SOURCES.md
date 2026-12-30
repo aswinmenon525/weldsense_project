@@ -14,7 +14,7 @@ Supporting facts (not data sets):
 
 | Paper | Fact used |
 |---|---|
-| Kaiser S., Erxleben K., Silvayeh Z., Gomboc D., Rhode M., Domitner J., Kannengiesser T. (2026). *Concept for measuring and calculating the temperature field during in-service welding of gas pipelines.* Welding in the World. https://doi.org/10.1007/s40194-026-02446-7 (open access) | Real WPS interpass limit of max. 250 °C for structural/pipeline steel (matches our S355 window); TIG thermal efficiency 0.7–0.8 in practice vs 0.6 in EN 1011 (Sect. 2.3.3); thermocouples show interpass temperature climbing pass after pass (150–200 °C); pyrometer t8/5 readings unreliable when the torch, filler or the welder's arm blocks the view (Sect. 3.2) |
+| Kaiser S., Erxleben K., Silvayeh Z., Gomboc D., Rhode M., Domitner J., Kannengiesser T. (2026). *Concept for measuring and calculating the temperature field during in-service welding of gas pipelines.* Welding in the World. https://doi.org/10.1007/s40194-026-02446-7 (open access) | Real WPS interpass limit of max. 250 °C for structural/pipeline steel (our dashboard's example limit is 200 °C and is not taken from a WPS); TIG thermal efficiency 0.7–0.8 in practice vs 0.6 in EN 1011 (Sect. 2.3.3); thermocouples show interpass temperature climbing pass after pass (150–200 °C); pyrometer t8/5 readings unreliable when the torch, filler or the welder's arm blocks the view (Sect. 3.2) |
 | Haelsig A., Kusch M., Mayer P. (2012). *New findings on the efficiency of gas shielded arc welding.* Welding in the World 56:98–104. https://doi.org/10.1007/BF03321400 (we read the abstract only) | Arc efficiency changes by more than 15 % with settings, so fixed efficiency values should not be relied on |
 
 ## Conventions applied in the comparison (config/en1011_conventions.json)
@@ -29,7 +29,8 @@ Supporting facts (not data sets):
 
 ## Known limitations of the data
 
-* Brätz: 17 reported mean conditions, not 17 welds; t8/5 measured on the bead surface; arc energy given without
+* Brätz: 17 reported mean conditions, not 17 independent welds, and not our experiments (all 17 rows were compared with
+  the published Table 3 on 30 Dec 2026); 10 and 20 mm plate only, so our 6 mm example is outside the range; t8/5 measured on the bead surface; arc energy given without
   efficiency, so the efficiency convention above is applied (0.85 primary, 0.80 sensitivity).
 * Ren: t8/5 is derived as 300 / CR8/5 from the paper's average cooling rate; 19 mm groove, bead-surface pyrometer.
   Arc energy per length is taken as P / v and the same efficiency convention is applied (the paper's own 0.88 is not

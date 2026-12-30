@@ -1,56 +1,108 @@
-# WeldSense bench rig — firmware and logger (manual heater; no fan in V1)
+# Bench rig: hardware, firmware and logger
 
-Status: ESP32 DevKit + MAX6675 + K-type thermocouple. The **heater is switched by hand** (no fan in V1 — the `f` key
-and `fan_on` column stay in the firmware for later, always 0 if unused); the ESP32 only
-measures and records. The firmware logic (MAX6675 bit reading, 0.5 s rows, readable/CSV output, warnings) and the
-logger were checked on a computer against a SIMULATED MAX6675; the MAX6675 reading was also seen working on the team's
-board (room temperature, warming when held). An SSR-switched heater is a possible future rig improvement, not V1.
+This rig is used in **Bench Demonstration Mode** only. It heats an aluminium block, lets it cool, and gives WeldSense real temperature readings to predict from. The block is a stand-in for a heated plate. It is not a weld or a welded part.
+
+**Nothing on the rig is switched by software.** A person switches the heater by hand. The ESP32 only measures, records and prints warnings.
+
+## Parts
+
+| Part | What it does |
+|---|---|
+| ESP32 development board | Reads the sensor every 0.5 s and sends the reading to the laptop over USB |
+| MAX6675 module | Turns the thermocouple signal into a temperature, 0 to 1023.75 °C in 0.25 °C steps |
+| K-type thermocouple | Measures the block temperature |
+| Cartridge heater | Heats the block; mains powered, switched by hand |
+| Aluminium block | The part that is heated and cooled |
+| Laptop | Runs the dashboard and saves the raw CSV |
+
+There is no fan in V1. The block cools in still air. The `f` key and the `fan_on` column are still in the firmware so that the file format stays the same, and `fan_on` is always 0 in our recordings.
 
 ## Files
-- `esp32_weldsense_bench/esp32_weldsense_bench.ino` — ESP32 firmware (Arduino IDE, no extra library).
-- `bench_logger.py` — laptop logger: switches the ESP32 to CSV, saves the raw CSV, forwards your keys, writes the run
-  into `runs.json` (kind MEASURED, recorded_on, sensor, heater_state_source, ambient, target).
+
+- `esp32_weldsense_bench/esp32_weldsense_bench.ino`: the ESP32 firmware, for the Arduino IDE. It needs no extra library.
+- `bench_logger.py`: an optional command-line logger. The dashboard can record a run by itself, so you only need this if you are not using the dashboard.
 
 ## Wiring
+
 | MAX6675 | ESP32 |
 |---|---|
-| VCC / GND | **3V3** (not VIN/5 V) / GND |
-| SCK / SO / CS | GPIO 18 / GPIO 19 / GPIO 27 |
-| T+ / T− | thermocouple (if the reading falls when you hold the tip, swap them) |
+| VCC | **3V3** (not VIN or 5 V) |
+| GND | GND |
+| SCK | GPIO 18 |
+| SO | GPIO 19 |
+| CS | GPIO 27 |
+| T+ / T− | the thermocouple. If the reading falls when you warm the tip, swap the two wires |
 
-Heater: the existing hand-switched arrangement, **inspected by a VIT lab technician or qualified electrician**
-(insulation, fuse, earthing, independent thermal cut-off on the block). Nothing from the heater connects to the ESP32.
+Nothing from the heater connects to the ESP32.
 
-## Keys (Serial Monitor or logger)
-`h` heater switched ON · `o` heater switched OFF · `f` fan switched (not used in V1) · `r` readable display · `c` CSV.
-Press `h`/`o`/`f` **at the moment you switch**. These are operator-reported events, not measured currents.
+## Safety
 
-## Warnings (the ESP32 cannot cut the power)
-Values as shipped in the sketch (`HEAT_OFF_C` = 90 °C, `MAX_SAFE_C` = 120 °C; change them at the top of the .ino).
-They are based on the MEASURED temperature, so they work even if `h` was never pressed.
-- ≥ 90 °C with the heater reported ON: "switch the heater OFF now, then press o".
-- ≥ 90 °C and still rising while the heater is marked OFF (`h` never pressed, or more than 180 s after `o`):
-  "Block rising above the heater-off temperature … switch the heater OFF now".
-- ≥ 120 °C, or sensor invalid while the heater is ON: DANGER message.
-- Still rising ≥ 3 °C per 30 s, more than 180 s after you pressed `o`: "check that the heater is really OFF".
-- Above 120 °C with the heater marked OFF, the DANGER line says "make sure it is UNPLUGGED, keep clear, let it cool"
-  instead of "switch it off". (180 s: on the real rig the block kept rising about 2 min after switch-off.)
-- Expect about 10 °C of overshoot after switching off (first trial run, 16 Dec 2026: off near 115 °C, peak 125 °C).
+The heater runs on mains voltage, and neither the ESP32 nor WeldSense can switch it off.
 
-## One experiment
-1. Room temperature measured; block on bricks/tiles; fire extinguisher nearby.
-2. `py hardware\bench_logger.py --port COM5 --out data\bench\dev\run01.csv --ambient 27.5 --notes "aluminium block on bricks"`
-3. Switch the heater ON → type `h` + Enter.
-4. At about 90 °C (the reminder appears) switch the heater OFF → type `o` + Enter.
-5. Let it cool below your demo target (e.g. 70 °C). Do not restart the program before then: one run = one file.
-6. Type `q` + Enter. Never leave the rig while the heater is on.
-7. Dashboard: Bench mode → CSV replay → the file → "a physical sensor (MEASURED)". The prediction at each moment uses
-   only the readings up to that moment.
+- Before use, have the heater wiring inspected by a lab technician or a qualified electrician: insulation, fuse and earthing.
+- Fit an independent thermal cut-off to the block.
+- Put the block on a heat-resistant base, use only insulation rated for the temperature, and keep a fire extinguisher nearby.
+- Never leave the rig while the heater is on.
 
-**Live alternative (no logger, no upload):** in the dashboard choose Bench Demonstration → ESP32 serial → COM4 →
-Connect, and use the Mark Heater buttons instead of the h / o keys. The dashboard records the same CSV,
-events file and runs.json entry. Use either the logger or the live dashboard for a run — never both on one port.
+### Warnings printed by the ESP32
 
-## Development vs validation
-Development runs → `data\bench\dev\` → `py scripts\bench_protocol.py develop data\bench\dev` → `freeze` → NEW runs into
-`data\bench\validation\` → `validate`. Never edit a recorded CSV; never reuse a development run for validation.
+They use the **measured** temperature, so they work even if you forgot to mark the heater ON. The limits are `HEAT_OFF_C` (90 °C) and `MAX_SAFE_C` (120 °C) at the top of the `.ino` file.
+
+| Condition | Message |
+|---|---|
+| 90 °C or more, heater marked ON | Switch the heater OFF now, then press `o` |
+| 90 °C or more and still rising, heater marked OFF (`h` never pressed, or more than 180 s after `o`) | Block rising above the heater-off temperature, switch the heater OFF now |
+| 120 °C or more | DANGER: switch off and unplug. If it is already marked OFF: make sure it is unplugged and let it cool |
+| Invalid sensor for 3 s, heater marked ON | DANGER: switch the heater OFF now |
+| Rising 3 °C or more in 30 s, more than 180 s after `o` | Check that the heater is really OFF |
+
+### The block keeps heating after switch-off
+
+| Recording | Heater marked OFF at | Peak | Time to peak |
+|---|---|---|---|
+| 17 December 2026 | 104.0 °C | 115.25 °C | 170 s |
+| 18 December 2026 | 127.25 °C | 132.5 °C | 105 s |
+
+In both of our recordings the heater was switched off later than the 90 °C reminder, and on 18 December the block passed the 120 °C danger limit. **Do not copy that.** Switch off at the reminder, and expect the temperature to rise by roughly 5 to 11 °C afterwards.
+
+## Record a run with the dashboard
+
+1. Upload the firmware and close the Arduino Serial Monitor.
+2. Start the dashboard and choose **Bench Demonstration**, then **ESP32 serial**.
+3. Measure the room temperature and enter it. Set the demo target to 70 °C. Confirm both.
+4. Pick the COM port (115200 baud) and press **Connect**. Wait for readings.
+5. Switch the heater ON and press **Mark Heater ON**.
+6. At the 90 °C reminder, switch the heater OFF and press **Mark Heater OFF**.
+7. Let the block cool below 70 °C. One run is one file, so do not restart in between.
+8. Press **Disconnect and finish the run**.
+
+The dashboard saves the raw CSV, an events file and an entry in `runs.json`.
+
+## Record a run with the logger instead
+
+Never use the logger and the dashboard on the same port at the same time.
+
+```powershell
+python hardware\bench_logger.py --port COM5 --out data\bench\dev\run01.csv --ambient 27.5 --target 70 --notes "aluminium block"
+```
+
+Type a key and press Enter **at the moment you switch**:
+
+| Key | Meaning |
+|---|---|
+| `h` | I switched the heater ON |
+| `o` | I switched the heater OFF |
+| `q` | Stop and save the run |
+
+In the Arduino Serial Monitor you can also send `r` for a readable display and `c` for CSV output. Heater states are what the operator reports. They are not measured from the heater current.
+
+Each CSV row is `time_s,temp_C,heater_on,fan_on`, for example `30.0,32.50,1,0`. The temperature is left empty when the thermocouple is open or the reading is invalid.
+
+## Development and validation runs
+
+Development runs go in `data\bench\dev\`. After `python scripts\bench_protocol.py develop data\bench\dev` and then `freeze`, record **new** runs in `data\bench\validation\` and run `validate`. Never edit a recorded CSV, and never reuse a development run for validation. We have not frozen the settings or done this validation yet.
+
+## What has been checked
+
+- The full chain (thermocouple, MAX6675, ESP32, USB, dashboard) was used for the two recordings in `data/bench/live/`.
+- The automated tests use a simulated serial device. They do not test the physical board.
