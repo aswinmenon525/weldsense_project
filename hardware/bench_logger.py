@@ -46,7 +46,7 @@ def main():
     ap.add_argument("--port", required=True, help="serial port of the ESP32, e.g. COM5 (Windows) or /dev/ttyUSB0")
     ap.add_argument("--out", required=True, help="CSV file to write, e.g. data\\bench\\dev\\run01.csv")
     ap.add_argument("--ambient", type=float, required=True, help="room temperature in °C, measured before the run")
-    ap.add_argument("--target", type=float, default=150.0, help="demo target °C for this run (default 150)")
+    ap.add_argument("--target", type=float, default=70.0, help="demo target °C for this run (default 70)")
     ap.add_argument("--sensor", default="K-type thermocouple + MAX6675, ESP32, 0.5 s",
                     help="sensor description written to runs.json")
     ap.add_argument("--notes", default="", help="free text for runs.json (block size, fan, base, ...)")

@@ -150,6 +150,8 @@ with st.sidebar:
                         st.caption(f"Last run: {lst.rows} rows saved to {lst.csv_path}")
             refresh_s = st.select_slider("Refresh every", [1, 2, 3, 5], 2, format_func=lambda x: f"{x} s")
         if source.startswith("Simulated"):
+            st.caption("SIMULATED steel block (S355 properties, assumed heat losses), heated further than our rig. It is not "
+                       "a model of our aluminium block; for real readings use CSV replay or ESP32 serial.")
             bl = st.slider("Block thickness (mm)", 10, 40, 25)
             heat_to = st.slider("Heater switched off at (°C)", 150, 320, 260, 5)
             fan_after = "never"                    # no fan in V1 bench runs (the simulator keeps the option for tests)
@@ -316,12 +318,14 @@ else:
 # ------------------------------------------------------------------------------------------- header
 if mode == stt.BENCH:
     st.markdown("<div class='ws-banner'><b>BENCH DEMONSTRATION MODE</b> — block temperature from a heated metal block (aluminium on our rig). "
-                "Tests the cooling predictor only. Not a weld: no interpass, t8/5 or HAZ claims.</div>",
+                "The heater is switched by hand. Tests the cooling predictor only. Not a weld: no interpass, t8/5 or HAZ "
+                "claims.</div>",
                 unsafe_allow_html=True)
 else:
     st.markdown("<div class='ws-banner' style='background:#13324a;border-color:#38bdf8'><b>S355 WELDING APPLICATION "
-                "MODE</b> — thermal decision support. WeldSense advises; it does not control the welding machine, gas "
-                "or fan.</div>", unsafe_allow_html=True)
+                "MODE</b> — proposed use for multi-pass welding, shown with simulated or replayed data. No live connection "
+                "to a welding machine, and not yet validated on real S355 welds. WeldSense advises; it does not control "
+                "the welding machine, gas or fan.</div>", unsafe_allow_html=True)
 LIVE = source == "ESP32 serial" and mode == stt.BENCH
 LIVE_RUNNING_AT_BUILD = bool(LIVE and live is not None and live.running)
 NO_AUTO = bool(os.environ.get("WELDSENSE_NO_AUTOREFRESH"))
@@ -654,6 +658,8 @@ def main_view():
               st.markdown("**Assumptions**\n" + "\n".join(f"- {a}" for a in t.assumptions))
           else:
               st.subheader(f"t8/5 for the next pass: {t.t85_s:.1f} s")
+              st.caption("t8/5 is the time the weld and its heat-affected zone take to cool from 800 to 500 °C. It is NOT "
+                         "the waiting time before the next pass; that estimate is in the Control room tab.")
               st.markdown(f"{badge(Kind.CALCULATED)} **{t.method}**, {t.branch}. Information only — it never sets the "
                           "thermal status. Conventions are PROVISIONAL (see below).", unsafe_allow_html=True)
               st.table(pd.DataFrame([{"Input": k, "Value": f"{v:.4g}" if isinstance(v, (int, float)) else str(v)}
@@ -680,6 +686,8 @@ def main_view():
           st.markdown("Arc energy = U·I·t → per length → **heat input** (× thermal efficiency) · **grid electricity** = arc "
                       "energy ÷ power-source efficiency (or a meter) → **estimated CO₂**. The two efficiencies are never "
                       "mixed. No savings are claimed.")
+          st.caption("Estimates from entered or assumed parameters, not measurements, unless you enter a meter reading. "
+                     "Shielding gas, filler metal and auxiliary equipment are not included.")
           cons = e.consistency
           if cons:
               st.caption(f"Consistency: pass length ÷ arc-on time = {cons['L_over_t_mm_s']:.2f} mm/s vs entered "

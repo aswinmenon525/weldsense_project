@@ -2,7 +2,8 @@
 
 Two scenarios, matching the two dashboard modes:
   * bench_run(): a steel block heated by a cartridge heater, then cooling in air (optionally with a fan that
-    the operator switches on by hand at a chosen time). Same physics as the ESP32 bench rig, which uses an aluminium block.
+    the operator switches on by hand at a chosen time). It uses S355 steel properties and assumed heat-loss values, so it
+    is NOT a model of our real rig, which heats an aluminium block.
   * weld_job(): a multi-pass weld on an S355 plate, lumped (mean plate temperature), heat input per pass
     from the entered welding parameters.
 
@@ -21,7 +22,7 @@ from .provenance import Kind
 from .sensing import Reading
 
 SIGMA = 5.670e-8
-MAX31855_RESOLUTION_C = 0.25   # MAX31855 datasheet: 14-bit thermocouple data, 0.25 C resolution
+SENSOR_RESOLUTION_C = 0.25   # MAX6675: 12-bit reading, 0.25 C per step
 
 
 @dataclass
@@ -45,7 +46,7 @@ def _sensor(T: float, rng, s: SimSettings) -> float | None:
     if s.dropout_p and rng.random() < s.dropout_p:
         return None
     v = T + rng.normal(0, s.noise_sd_C)
-    return round(v / MAX31855_RESOLUTION_C) * MAX31855_RESOLUTION_C
+    return round(v / SENSOR_RESOLUTION_C) * SENSOR_RESOLUTION_C
 
 
 def bench_run(mat: Material, block_mm=(100.0, 60.0, 25.0), heater_W: float = 250.0, T_amb: float = 28.0,

@@ -269,7 +269,7 @@ _SETTING = re.compile(r"\b(set|increase|decrease|reduce|raise|lower|change|adjus
                       re.I)
 _IDENTIFIERS = re.compile(r"t\s?8\s?/\s?5|EN\s?\d{3,5}(?:-\d+)*|ISO(?:/TR)?\s?\d+(?:-\d+)*|CO₂|CO2|S355|AISI\s?304|"
                           r"\b304\b|6061-T6|6061|Annex\s?D|Table\s?D\.\d|v\d+(?:\.\d+)?|Version\s?\d+(?:\.\d+)?|"
-                          r"FY\s?\d{4}-\d{2}|20\d\d|19\d\d|F[23]\b|Gemini\s?[\d.]+|MAX31855|ESP32", re.I)
+                          r"FY\s?\d{4}-\d{2}|20\d\d|19\d\d|F[23]\b|Gemini\s?[\d.]+|MAX\s?(?:6675|31855)|ESP32", re.I)
 _NUM = re.compile(r"(?<![\w.])([-−+]?\d+(?:[.,]\d+)?)(?:\s*(?:–|-|to)\s*\d+(?:[.,]\d+)?)?")
 
 

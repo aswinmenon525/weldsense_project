@@ -6,10 +6,12 @@
     Grid electricity       E_grid = E_arc / eta_power_source            (kWh)     ESTIMATED (or a meter reading)
     CO2 (estimated)        = E_grid * grid emission factor              (kg)
 
-The two efficiencies are separate: eta_thermal (share of arc energy entering the workpiece; for MAG 0.80
-0.85 per EN 1011-2 Annex D, the default; 0.80 per EN 1011-1 as a sensitivity case; configurable) is used ONLY for
-heat input. eta_power_source (electrical efficiency of the welding power source)
-is used ONLY for grid electricity, and is an assumption unless a meter is used.
+The two efficiencies are separate, even though both default to 0.85. eta_thermal is the share of arc energy that enters
+the workpiece (MAG: 0.85 per EN 1011-2 Annex D, the default; 0.80 per EN 1011-1 as a sensitivity case) and is used ONLY
+for heat input. eta_power_source is the electrical efficiency of the welding power source (ASSUMED 0.85); it is used ONLY
+for grid electricity and is not needed when a meter reading is entered.
+
+Not included: shielding gas, filler metal, and auxiliary equipment such as the wire feeder, cooling or fume extraction.
 
 Consistency check: travel speed v, pass length L and arc-on time t_arc must agree (v = L / t_arc).
 Pulsed MAG: U*I from average values is not the true arc power (instantaneous power is needed), so the

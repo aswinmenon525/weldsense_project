@@ -27,13 +27,8 @@ class Reading:
 
 
 # ---- quality checks ------------------------------------------------------------------------------
-# Valid ranges per sensor type. K-type thermocouple + MAX31855: about -200 to +1350 C (chip range);
-# the plausible range for interpass / bench block use is set by the user (defaults below).
-SENSOR_TYPES = {
-    "K-type thermocouple (MAX31855)": {"min_C": -20.0, "max_C": 1300.0},
-    "Simulated sensor": {"min_C": -20.0, "max_C": 1300.0},
-}
-
+# The rig uses a K-type thermocouple with a MAX6675, which reports 0 to 1023.75 °C in 0.25 °C steps. The limits below are
+# wider plausibility limits, so they also suit simulated data and logs from other sensors.
 
 @dataclass
 class QualitySettings:
@@ -109,7 +104,7 @@ class TemperatureFilter:
     """Constant-velocity Kalman filter (state: temperature and its rate of change) for the displayed value.
 
     It is NOT used by the cooling forecast, which fits the raw valid readings. Its lag is tested
-    (tests/test_sensing.py): because it tracks the rate of change, it follows a steady ramp without
+    (tests/test_core.py): because it tracks the rate of change, it follows a steady ramp without
     a persistent offset.
     """
 
@@ -198,6 +193,6 @@ class CsvReplaySource:
 
 class Esp32SerialSource:
     """Live ESP32 input is implemented in weldsense/serial_live.py (LiveSession): the firmware
-    (hardware/esp32_weldsense_bench.ino, MAX6675) sends CSV rows time_s,temp_C,heater_on,fan_on over USB serial.
+    (hardware/esp32_weldsense_bench/esp32_weldsense_bench.ino, MAX6675) sends CSV rows time_s,temp_C,heater_on,fan_on over USB serial.
     This class only names the source for the UI."""
     name = "ESP32 serial (live, Bench mode)"

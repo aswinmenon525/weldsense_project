@@ -50,7 +50,8 @@ def t85(E: float, d: float, T0: float, mat: Material) -> float:
 
 # --- EN 1011-2 Annex D empirical t8/5 (ferritic steels) --------------------------------------
 # Constants as commonly published from EN 1011-2 Annex D; check against your copy of the standard.
-# Tested against 20 published measured welds (Brätz 2023, Ren 2026): see scripts/validate_literature.py.
+# Compared with 17 published MEAN conditions (Brätz 2023) and 3 values derived from published cooling rates (Ren 2026),
+# not with welds of our own: see scripts/validate_literature.py. PROVISIONAL.
 
 def en1011_t85_thin(Q_kJ_mm: float, d_mm: float, T0: float, F2: float = 1.0) -> float:
     """EN 1011-2 Annex D, two-dimensional heat flow. Q includes the thermal efficiency."""

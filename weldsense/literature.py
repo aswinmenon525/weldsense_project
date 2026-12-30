@@ -76,7 +76,7 @@ def heat_input(d: pd.DataFrame, eta: float) -> np.ndarray:
 def en1011_error_spread(eta: float = 0.8) -> dict:
     """Error of EN 1011-2 against the in-domain measurements, as log(measured / predicted).
 
-    Split into a systematic part shared by welds of the same setup (between groups) and a random part
+    Split into a systematic part shared by conditions of the same setup (between groups) and a random part
     (within groups), using a one-way random-effects estimate. Not used by V1 (kept for reference; bead-on-plate factors).
     """
     from .physics import en1011_t85
