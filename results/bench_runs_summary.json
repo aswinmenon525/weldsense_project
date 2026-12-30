@@ -1,0 +1,83 @@
+{
+  "what": "Development evidence: two recordings of a heated aluminium block. NOT a validation and NOT a weld.",
+  "settings_version": "dev-3",
+  "settings_frozen": false,
+  "runs": {
+    "17 Dec 2026": {
+      "file": "run_20261217_111145.csv",
+      "valid_readings": 6110,
+      "duration_s": 3054.5,
+      "ambient_C": 26.0,
+      "target_C": 70.0,
+      "temperature_when_heater_off_C": 104.0,
+      "peak_C": 115.25,
+      "checkpoint_300_s_after_peak": {
+        "predicted_s": 2068.0,
+        "actual_s": 1897.0,
+        "error_s": 171.0,
+        "error_pct": 9.0,
+        "forecast_quality": "LOW"
+      },
+      "repeated_updates_not_independent": {
+        "every_s": 3.0,
+        "n": 641,
+        "first_made_s_before_target": 1950.5,
+        "weldsense": {
+          "mean_abs_error_s": 66.1,
+          "worst_abs_error_s": 384.5,
+          "share_within_120_s": 0.885,
+          "mean_offset_s": 61.5,
+          "share_too_early": 0.095,
+          "earliest_by_s": 48.1
+        },
+        "straight_line_baseline": {
+          "mean_abs_error_s": 188.6,
+          "worst_abs_error_s": 517.9,
+          "share_within_120_s": 0.479,
+          "mean_offset_s": -174.3,
+          "share_too_early": 0.749,
+          "earliest_by_s": 517.9
+        },
+        "error_lower_than_baseline_pct": 65
+      }
+    },
+    "18 Dec 2026": {
+      "file": "run_20261218_162238.csv",
+      "valid_readings": 7249,
+      "duration_s": 3624.0,
+      "ambient_C": 26.0,
+      "target_C": 70.0,
+      "temperature_when_heater_off_C": 127.25,
+      "peak_C": 132.5,
+      "checkpoint_300_s_after_peak": {
+        "predicted_s": 2419.3,
+        "actual_s": 2439.5,
+        "error_s": -20.2,
+        "error_pct": -0.8,
+        "forecast_quality": "LOW"
+      },
+      "repeated_updates_not_independent": {
+        "every_s": 3.0,
+        "n": 819,
+        "first_made_s_before_target": 2485.0,
+        "weldsense": {
+          "mean_abs_error_s": 86.6,
+          "worst_abs_error_s": 330.1,
+          "share_within_120_s": 0.79,
+          "mean_offset_s": 73.6,
+          "share_too_early": 0.175,
+          "earliest_by_s": 90.5
+        },
+        "straight_line_baseline": {
+          "mean_abs_error_s": 309.1,
+          "worst_abs_error_s": 838.7,
+          "share_within_120_s": 0.348,
+          "mean_offset_s": -293.7,
+          "share_too_early": 0.801,
+          "earliest_by_s": 838.7
+        },
+        "error_lower_than_baseline_pct": 72
+      }
+    }
+  }
+}
